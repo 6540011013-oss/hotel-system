@@ -1,0 +1,689 @@
+﻿<!doctype html>
+<html lang="th" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Status System - Andaman Beach Suites Hotel</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+
+    /* ================= HERO SECTION (SLIDE MODE) ================= */
+    .hero-section {
+      color: white;
+      text-align: center;
+      padding: 100px 20px 180px;
+      position: relative;
+      overflow: hidden;
+      min-height: 450px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slider-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      width: 300%; 
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-section h1,
+    .hero-section p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-section h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* ================= CARD SECTION ================= */
+    .card-section {
+      margin-top: -120px;
+      padding: 0 20px 100px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .building-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      padding: 50px 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .building-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    }
+
+    .building-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .building-a { background: linear-gradient(135deg, #7c3aed, #9333ea); }
+    .building-b { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+
+    .view-btn {
+      display: inline-block;
+      background: #7c3aed;
+      color: white;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.3s ease;
+    }
+
+    .view-btn:hover {
+      background: #6d28d9;
+    }
+
+    /* ================= UPDATED LOGIN MODAL CSS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-overlay.hidden { display: none; }
+
+    .modal-box {
+      background: white;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 360px;
+      text-align: center;
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ================= RESPONSIVE FIXES ================= */
+    @media (max-width: 1024px) {
+      .hero-section {
+        padding: 80px 16px 140px;
+        min-height: 380px;
+      }
+
+      .hero-section h1 {
+        font-size: 2.6rem;
+      }
+
+      .card-section {
+        margin-top: -80px;
+        padding-bottom: 80px;
+      }
+
+      .building-card {
+        padding: 40px 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header.site-header .max-w-7xl {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      header.site-header img {
+        height: 56px;
+      }
+
+      .hero-section {
+        padding: 70px 16px 110px;
+        min-height: 320px;
+      }
+
+      .hero-section h1 {
+        font-size: 2.1rem;
+      }
+
+      .hero-section p {
+        font-size: 1rem;
+      }
+
+      .card-section {
+        margin-top: -40px;
+        padding: 0 16px 70px;
+      }
+
+      .building-card {
+        padding: 32px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header.site-header .max-w-7xl {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-section h1 {
+        font-size: 1.9rem;
+      }
+
+      .building-icon {
+        width: 68px;
+        height: 68px;
+      }
+
+      .modal-box {
+        width: calc(100vw - 24px);
+        padding: 22px 16px;
+      }
+
+      .guide-fab {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+
+      .guide-panel {
+        width: calc(100vw - 14px);
+        max-height: 92vh;
+        padding: 14px;
+        border-radius: 16px;
+      }
+    }
+
+    /* ================= QUICK GUIDE (RIGHT FLOAT BUTTON) ================= */
+   .guide-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+
+  background: #dc2626;
+  color: #fff;
+  border: none;
+
+  padding: 14px 22px;
+  border-radius: 999px;
+
+  font-weight: 700;
+  font-size: 14px;
+
+  box-shadow: 0 15px 35px rgba(220,38,38,0.35);
+  cursor: pointer;
+}
+    .guide-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .guide-modal.hidden { display: none; }
+    .guide-panel {
+       width: min(1000px, 95vw);
+     max-height: 95vh;
+      overflow-y: auto;
+      background: #fff;
+       border-radius: 24px;
+      box-shadow: 0 20px 55px rgba(2, 6, 23, 0.3);
+      padding: 28px;
+    }
+    .guide-step {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .guide-step:last-child { border-bottom: none; }
+    .guide-step-no {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    
+    <div class="flex items-center gap-4">
+      <div class="sm:hidden">
+        <h1 class="text-[10px] font-extrabold text-slate-800 tracking-tight leading-tight whitespace-nowrap">ANDAMAN BEACH SUITES HOTEL</h1>
+        <p class="text-[10px] text-slate-500 font-bold tracking-wide leading-tight mt-0.5">Room Status System</p>
+      </div>
+      <img src="img/Hotel logo 2.png" alt="Logo" class="hidden sm:block h-20 w-auto object-contain scale-110">
+      <div class="hidden sm:block border-l-2 border-slate-300 pl-4 py-1">
+        <h1 class="text-lg font-extrabold text-slate-800 tracking-tight leading-none">ANDAMAN BEACH SUITES HOTEL </h1>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-slate-500 font-bold mt-1">Room Status System</p>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-8 text-slate-600">
+      
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Local Time :</span>
+        <span id="liveTime" class="text-md font-mono font-bold text-slate-700">00:00:00</span>
+      </div>
+
+      <div class="h-4 w-px bg-slate-300"></div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Server Status :</span>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+          <span class="text-sm font-bold text-green-700">Active</span>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="flex items-center">
+      <button id="adminBtn" class="flex items-center gap-2 px-5 py-2 rounded-full border-2 border-slate-800 text-slate-800 text-[11px] font-black hover:bg-slate-800 hover:text-white transition-all duration-300 group shadow-sm">
+        <span id="btnText">STAFF LOGIN</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero-section">
+  <div id="sliderTrack" class="slider-container">
+    <div class="slide" style="background-image: url('img/Andaman.jpg');"></div>
+    <div class="slide" style="background-image: url('img/Andaman2.jpg');"></div>
+    <div class="slide" style="background-image: url('img/Andaman3.jpg');"></div>
+  </div>
+
+  <h1>Room Status System</h1>
+  <p>Internal Room Management System</p>
+</section>
+
+<section class="card-section">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+    <div class="building-card">
+      <div class="building-icon building-a">A</div>
+      <h3 class="text-2xl font-bold mb-2">ABSH</h3>
+      <p class="text-slate-500 mb-6">Building A - 139 Rooms</p>
+      <div class="bg-slate-50 rounded-xl p-4 text-sm text-slate-600 mb-6">
+        <div class="flex justify-between"><span>Total Floors</span><span class="font-semibold text-slate-900">21 Floors</span></div>
+        <div class="flex justify-between"><span>Rooms</span><span class="font-semibold text-slate-900">139 Rooms</span></div>
+      </div>
+      <a href="building-a.html" class="view-btn">View Floor Plan -></a>
+    </div>
+
+    <div class="building-card">
+      <div class="building-icon building-b">B</div>
+      <h3 class="text-2xl font-bold mb-2">ABSC</h3>
+      <p class="text-slate-500 mb-6">Building B - 36 Rooms</p>
+      <div class="bg-slate-50 rounded-xl p-4 text-sm text-slate-600 mb-6">
+        <div class="flex justify-between"><span>Total Floors</span><span class="font-semibold text-slate-900">5 Floors</span></div>
+        <div class="flex justify-between"><span>Rooms</span><span class="font-semibold text-slate-900">36 Rooms</span></div>
+      </div>
+      <a href="building-b.html" class="view-btn">View Floor Plan -></a>
+    </div>
+  </div>
+</section>
+ 
+<footer class="py-6 text-center text-sm text-slate-500 border-t">
+  © Andaman Beach Suites Hotel
+</footer>
+
+<div id="guideModal" class="guide-modal hidden">
+  <div class="guide-panel relative" role="dialog">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-xl font-bold text-slate-800">คู่มือการใช้งาน</h3>
+      <button id="guideClose"
+        class="h-9 w-9 rounded-full bg-slate-100 hover:bg-slate-200 text-lg">&times;</button>
+    </div>
+
+    <!-- Image Area -->
+    <div class="relative flex items-center justify-center">
+
+      <button id="prevPage"
+        class="absolute left-0 bg-white/80 hover:bg-white rounded-full h-10 w-10 shadow flex items-center justify-center">&lt;</button>
+
+      <img id="guideImage"
+        src="img/guide1.jpg"
+        class="max-h-[80vh] w-full object-contain rounded-xl shadow-lg transition-all duration-300">
+
+      <button id="nextPage"
+        class="absolute right-0 bg-white/80 hover:bg-white rounded-full h-10 w-10 shadow flex items-center justify-center">&gt;</button>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-4 font-semibold text-slate-600">
+      หน้า <span id="currentPage">1</span> / <span id="totalPages">5</span>
+    </div>
+
+  </div>
+</div>
+<div id="adminModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    
+    <div class="mb-6">
+        <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+        </div>
+        <h2 class="text-xl font-bold text-slate-800">Staff Login</h2>
+        <p class="text-sm text-slate-500 mt-1">Please enter passcode to access</p>
+    </div>
+    
+    <input type="password" id="adminPassword" placeholder="Passcode (1234)" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl mb-5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-center text-lg tracking-widest transition-all" />
+    
+    <div class="modal-actions flex gap-3">
+      <button id="loginCancel" class="flex-1 bg-white border border-slate-200 text-slate-600 px-4 py-3 rounded-xl hover:bg-slate-50 font-semibold transition-colors">Cancel</button>
+      <button id="loginConfirm" class="flex-1 bg-blue-600 text-white px-4 py-3 rounded-xl hover:bg-blue-700 font-semibold shadow-lg shadow-blue-500/30 transition-all transform active:scale-95">Confirm</button>
+    </div>
+
+  </div>
+</div>
+<!-- Guide Floating Button -->
+<button id="guideFab" class="guide-fab" type="button">
+  User Guide
+</button>
+<script>
+(() => {
+  // --- 1. Real-time Clock ---
+  function updateClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+    const timeElement = document.getElementById('liveTime');
+    if (timeElement) timeElement.textContent = timeStr;
+  }
+  updateClock();
+  window.setInterval(updateClock, 1000);
+
+  // --- 2. Hero Slider Logic (guarded + pause on hidden tab) ---
+  let currentIndex = 0;
+  const sliderTrack = document.getElementById('sliderTrack');
+  const slideCount = sliderTrack ? sliderTrack.querySelectorAll('.slide').length : 0;
+  let sliderTimer = null;
+
+  function slideToNext() {
+    if (!sliderTrack || slideCount <= 1) return;
+    currentIndex = (currentIndex + 1) % slideCount;
+    const offset = currentIndex * (100 / slideCount);
+    sliderTrack.style.transform = `translateX(-${offset}%)`;
+  }
+  function startSlider() {
+    if (sliderTimer || !sliderTrack || slideCount <= 1) return;
+    sliderTimer = window.setInterval(slideToNext, 3500);
+  }
+  function stopSlider() {
+    if (!sliderTimer) return;
+    window.clearInterval(sliderTimer);
+    sliderTimer = null;
+  }
+  if (sliderTrack && slideCount > 1) {
+    startSlider();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopSlider();
+      else startSlider();
+    });
+  }
+
+  // --- 3. Admin & Modal Logic ---
+  const adminBtn = document.getElementById('adminBtn');
+  const btnText = document.getElementById('btnText');
+  const modal = document.getElementById('adminModal');
+  const passInput = document.getElementById('adminPassword');
+  const loginBtn = document.getElementById('loginConfirm');
+  const cancelBtn = document.getElementById('loginCancel');
+  const ADMIN_PASSWORD_STORAGE_KEY = 'admin_password_v1';
+  const DEFAULT_ADMIN_PASSWORD = '1234';
+
+  async function apiRequest(action, payload = {}) {
+    try {
+      const res = await fetch('api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, ...payload })
+      });
+      const data = await res.json();
+      if (!data || data.ok !== true) throw new Error(data.error || 'API error');
+      return data;
+    } catch (err) {
+      console.warn('API request failed:', err);
+      return null;
+    }
+  }
+
+  async function syncAdminPasswordFromDb() {
+    const res = await apiRequest('get_admin_password');
+    if (res && res.password) {
+      const password = String(res.password).trim();
+      if (password.length >= 4) localStorage.setItem(ADMIN_PASSWORD_STORAGE_KEY, password);
+    }
+  }
+
+  function getAdminPassword() {
+    const saved = String(localStorage.getItem(ADMIN_PASSWORD_STORAGE_KEY) || '').trim();
+    return saved.length >= 4 ? saved : DEFAULT_ADMIN_PASSWORD;
+  }
+
+  function setAdminState() {
+    if (!adminBtn || !btnText) return;
+    btnText.textContent = 'ADMIN ACTIVE';
+    adminBtn.className = 'flex items-center gap-2 px-5 py-2 rounded-full bg-green-600 border-2 border-green-600 text-white text-[11px] font-black hover:bg-green-700 transition-all duration-300 group shadow-sm';
+    const icon = document.getElementById('btnIcon');
+    if (icon) {
+      icon.style.display = 'none';
+    }
+  }
+
+  function setGuestState() {
+    if (!adminBtn || !btnText) return;
+    btnText.textContent = 'STAFF LOGIN';
+    adminBtn.className = 'flex items-center gap-2 px-5 py-2 rounded-full border-2 border-slate-800 text-slate-800 text-[11px] font-black hover:bg-slate-800 hover:text-white transition-all duration-300 group shadow-sm';
+    const icon = document.getElementById('btnIcon');
+    if (icon) {
+      icon.style.display = 'none';
+    }
+  }
+
+  function checkLoginStatus() {
+    if (localStorage.getItem('isAdmin') === 'true') setAdminState();
+    else setGuestState();
+  }
+
+  if (adminBtn && modal && passInput && loginBtn && cancelBtn) {
+    adminBtn.addEventListener('click', () => {
+      if (localStorage.getItem('isAdmin') === 'true') {
+        if (confirm('Log out of Admin?')) {
+          localStorage.removeItem('isAdmin');
+          setGuestState();
+        }
+      } else {
+        modal.classList.remove('hidden');
+        passInput.value = '';
+        passInput.focus();
+      }
+    });
+
+    loginBtn.addEventListener('click', async () => {
+      const inputPass = passInput.value;
+      await syncAdminPasswordFromDb();
+      const correctPass = getAdminPassword();
+      if (inputPass === correctPass) {
+        localStorage.setItem('isAdmin', 'true');
+        setAdminState();
+        modal.classList.add('hidden');
+        alert('Admin mode enabled');
+      } else {
+        alert('Incorrect password');
+      }
+    });
+
+    passInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') loginBtn.click();
+    });
+
+    cancelBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    if (localStorage.getItem('showLoginModal') === 'true') {
+      localStorage.removeItem('showLoginModal');
+      modal.classList.remove('hidden');
+      passInput.value = '';
+      passInput.focus();
+    }
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'isAdmin') checkLoginStatus();
+  });
+
+  // --- 4. Quick Guide Viewer ---
+  const guideFab = document.getElementById('guideFab');
+  const guideModal = document.getElementById('guideModal');
+  const guideClose = document.getElementById('guideClose');
+  const guideImages = [
+    'img/guide1.jpg',
+    'img/guide2.jpg',
+    'img/guide3.jpg',
+    'img/guide4.jpg',
+    'img/guide5.jpg',
+    'img/guide6.jpg',
+    'img/guide7.jpg'
+  ];
+  let currentGuidePage = 0;
+  const guideImage = document.getElementById('guideImage');
+  const currentPageEl = document.getElementById('currentPage');
+  const totalPagesEl = document.getElementById('totalPages');
+  const prevBtn = document.getElementById('prevPage');
+  const nextBtn = document.getElementById('nextPage');
+
+  function updateGuideImage() {
+    if (!guideImage || !currentPageEl) return;
+    guideImage.src = guideImages[currentGuidePage];
+    currentPageEl.textContent = String(currentGuidePage + 1);
+  }
+  function nextPage() {
+    if (currentGuidePage < guideImages.length - 1) {
+      currentGuidePage += 1;
+      updateGuideImage();
+    }
+  }
+  function prevPage() {
+    if (currentGuidePage > 0) {
+      currentGuidePage -= 1;
+      updateGuideImage();
+    }
+  }
+
+  if (totalPagesEl) totalPagesEl.textContent = String(guideImages.length);
+  if (nextBtn) nextBtn.addEventListener('click', nextPage);
+  if (prevBtn) prevBtn.addEventListener('click', prevPage);
+
+  if (guideFab && guideModal) {
+    guideFab.addEventListener('click', () => guideModal.classList.remove('hidden'));
+    if (guideClose) guideClose.addEventListener('click', () => guideModal.classList.add('hidden'));
+    guideModal.addEventListener('click', (e) => {
+      if (e.target === guideModal) guideModal.classList.add('hidden');
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!guideModal || guideModal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') guideModal.classList.add('hidden');
+    if (e.key === 'ArrowRight') nextPage();
+    if (e.key === 'ArrowLeft') prevPage();
+  });
+
+  let startX = 0;
+  if (guideImage) {
+    guideImage.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    });
+    guideImage.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientX - startX;
+      if (diff > 50) prevPage();
+      if (diff < -50) nextPage();
+    });
+  }
+
+  checkLoginStatus();
+  syncAdminPasswordFromDb();
+  updateGuideImage();
+})();
+</script>
+
+</body>
+</html>

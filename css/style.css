@@ -1,0 +1,3997 @@
+/* ===============================
+   GLOBAL
+================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+/* ================= FLOOR PLAN SECTION ================= */
+.floor.small {
+    width: 770px;
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    margin: 0 auto;
+    font-size: 12px;
+}
+
+/* ⭐ ช่องข้างใน แบ่งครึ่ง */
+.floor.small .half {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+}
+
+.floor.small .half:last-child {
+    border-right: none;
+}
+
+
+/* ====== ชั้น 2001-2008 (920px) ====== */
+.floor.large {
+    width: 920px;
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    margin: 0 auto;           /* อยู่กลางของชั้น 5 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* ====== ชั้น 19 (920px) ====== */
+.floor19 {
+    width: 920px;
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    margin: 0 auto;
+    display: flex;
+    margin-top: -1px; /* ต่อเนียน ๆ */
+}
+
+.floor19 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   font-size: 12px;
+    border-right: 1px solid #666;
+}
+
+.floor19 div:last-child {
+    border-right: none;
+}
+
+.floor19 .r1 { width: 260px; }
+.floor19 .r2 { width: 100px; }
+.floor19 .r3 { width: 100px; }
+.floor19 .r4 { width: 460px; }
+
+/* ====== ชั้น 5 (Level 5) - แก้ไขเส้น 1804 ====== */
+.floor.level18 {
+    width: 1070px;
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    margin: 0 auto;
+    margin-top: -1px; /* ดันให้ต่อเนียนกับชั้นบน */
+    display: flex;
+    box-sizing: border-box; /* บังคับให้คำนวณขนาดรวมขอบ */
+}
+
+.level18 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    border-right: 1px solid #666;
+    box-sizing: border-box; /* สำคัญ: เพื่อไม่ให้พิกเซลล้น */
+}
+
+.level5 div:last-child {
+    border-right: none;
+}
+.level18 .r1 { width: 235px; }
+.level18 .r2 { width: 100px; }
+.level18 .r3 { width: 100px; }
+.level18 .r4 { width: 100px; }
+.level18 .r5 { width: 100px; }
+.level18 .r6 { width: 100px; }
+.level18 .r7 { width: 100px; }
+.level18 .r8 { width: 235px; } 
+
+.floor.level17 {
+    width: 1070px;
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    margin: 0 auto;
+    margin-top: -1px; /* ดันให้ต่อเนียนกับชั้น 5 */
+    display: flex;
+    box-sizing: border-box; /* บังคับให้คำนวณขนาดรวมขอบ */
+}
+
+.level17 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    border-right: 1px solid #666;
+    box-sizing: border-box; /* สำคัญ: เพื่อไม่ให้พิกเซลล้น */
+}
+
+/* ลบขอบขวาห้องสุดท้ายของชั้น 6 เพื่อให้เส้นแนวตั้งตรงกับชั้น 5 */
+.level17 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้อง (คงเดิมตามที่คุณกำหนด) */
+.level17 .r1 { width: 235px; }
+.level17 .r2 { width: 100px; }
+.level17 .r3 { width: 100px; }
+.level17 .r4 { width: 100px; }
+.level17 .r5 { width: 100px; }
+.level17 .r6 { width: 100px; }
+.level17 .r7 { width: 100px; }
+.level17 .r8 { width: 235px; } /* ห้อง 1709 */
+
+/* ================= ชั้น 7 ================= */
+.floor.level16 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 */
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level16 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level16 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level16 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level16 .r2  { width: 200px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level16 .r3  { width: 100px; }
+.level16 .r4  { width: 100px; }
+.level16 .r5  { width: 100px; }
+.level16 .r6  { width: 100px; }
+.level16 .r7  { width: 100px; }
+.level16 .r8  { width: 100px; }
+.level16 .r9  { width: 200px; }   /* เท่ากับห้อง 2 */
+.level16 .r10 { width: 110px; }   /* เท่ากับห้อง 1 */
+
+.floor.level15 {
+    width: 1220px;             
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+    margin: 0 auto;      
+    margin-top: 0;             
+}
+
+.level15 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level15 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level15 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level15 .r2  { width: 200px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level15 .r3  { width: 100px; }
+.level15 .r4  { width: 100px; }
+.level15 .r5  { width: 100px; }
+.level15 .r6  { width: 100px; }
+.level15 .r7  { width: 100px; }
+.level15 .r8  { width: 100px; }
+.level15 .r9  { width: 200px; }   /* เท่ากับห้อง 2 */
+.level15 .r10 { width: 110px; }   /* เท่ากับห้อง 1 */
+/* ================= ชั้น 9 ================= */
+.floor.level14 {
+    width: 1220px;              
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+    margin: 0 auto;      
+    margin-top: 0;            
+}
+
+.level14 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level14 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level14 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level14 .r2  { width: 200px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level14 .r3  { width: 150px; }
+.level14 .r4  { width: 150px; }
+.level14 .r5  { width: 150px; }
+.level14 .r6  { width: 150px; }
+.level14 .r7  { width: 200px; }   /* เท่ากับห้อง 2 */
+.level14 .r8 { width: 200px; }   /* เท่ากับห้อง 1 */
+.level14 .r9 { width: 200px; }   /* เท่ากับห้อง 1 */
+.level14 .r10 { width: 110px; }   /* เท่ากับห้อง 1 */
+
+/* ================= ชั้น 12 ================= */
+.floor.level12 {
+    width: 1220px;          
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+    margin: 0 auto;       
+    margin-top: 0;       
+}
+
+.level12 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level12 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level12 .r1  { width: 110px; }   /* 1201-02 Mrs.Maillard */
+.level12 .r2  { width: 200px; }   /* 1203 K.Sunan */
+.level12 .r3  { width: 200px; }   /* 1204 Mr.&Mrs.Gazonnaud */
+.level12 .r4  { width: 100px; }   /* 1205 DLSใหม่ */
+.level12 .r5  { width: 100px; }   /* 1210 DLSใหม่ */
+.level12 .r6  { width: 200px; }   /* 1206 Mr.Keller */
+.level12 .r7  { width: 200px; }   /* 1207 Mr.Sonerud */
+.level12 .r10 { width: 110px; }   /* 1208-09 Mrs.Marti (ห้องสุดท้าย) */
+
+/* ================= ชั้น 11 ================= */
+.floor.level11 {
+    width: 1220px;              
+    height: 40px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+    margin: 0 auto;        
+    margin-top: 0;              
+}
+
+.level11 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level11 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level11 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level11 .r2  { width: 100px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level11 .r3  { width: 100px; }
+.level11 .r4  { width: 100px; }
+.level11 .r5  { width: 100px; }
+.level11 .r6  { width: 100px; }
+.level11 .r7  { width: 100px; }   /* เท่ากับห้อง 2 */
+.level11 .r8 { width: 200px; }   /* เท่ากับห้อง 1 */
+.level11 .r9 { width: 200px; }   /* เท่ากับห้อง 1 */
+.level11 .r10 { width: 110px; }   /* เท่ากับห้อง 1 */
+
+.floor.level10 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 (910px) */
+    height: 45px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level10 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level10 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level10 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level10 .r2  { width: 200px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level10 .r3  { width: 100px; }
+.level10 .r4  { width: 100px; }
+.level10 .r5  { width: 100px; }
+.level10 .r6  { width: 100px; }
+.level10 .r7  { width: 200px; }   /* เท่ากับห้อง 2 */
+.level10 .r8 { width: 200px; }   /* เท่ากับห้อง 1 */
+.level10 .r9 { width: 110px; }   /* เท่ากับห้อง 1 */
+
+
+.floor.level9 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 (910px) */
+    height: 45px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level9 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level9 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level9 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level9 .r2  { width: 200px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level9 .r3  { width: 100px; }
+.level9 .r4  { width: 100px; }
+.level9 .r5  { width: 100px; }
+.level9 .r6  { width: 100px; }
+.level9 .r7  { width: 100px; }   /* เท่ากับห้อง 2 */
+.level9 .r8 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level9 .r9 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level9 .r10  { width: 100px; }
+.level9 .r11  { width: 110px; }
+/* ================= ชั้น 14 ================= */
+.floor.level8 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 (910px) */
+    height: 45px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level8 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level8 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level8 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level8 .r2  { width: 200px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level8 .r3  { width: 100px; }
+.level8 .r4  { width: 100px; }
+.level8 .r5  { width: 100px; }
+.level8 .r6  { width: 100px; }
+.level8 .r7  { width: 100px; }   /* เท่ากับห้อง 2 */
+.level8 .r8 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level8 .r9 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level8 .r10  { width: 100px; }
+.level8 .r11  { width: 110px; }
+
+/* ================= ชั้น 15 ================= */
+.floor.level7 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 (910px) */
+    height: 45px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level7 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level7 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level7 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level7 .r2  { width: 100px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level7 .r3  { width: 100px; }
+.level7 .r4  { width: 100px; }
+.level7 .r5  { width: 100px; }
+.level7 .r6  { width: 100px; }
+.level7 .r7  { width: 100px; }   /* เท่ากับห้อง 2 */
+.level7 .r8 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level7 .r9 { width: 100px; }
+.level7 .r10 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level7 .r11  { width: 100px; }
+.level7 .r12  { width: 110px; }
+
+/* ================= ชั้น 16 ================= */
+.floor.level6 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 (910px) */
+    height: 45px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level6 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level16 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level6 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level6 .r2  { width: 100px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level6 .r3  { width: 100px; }
+.level6 .r4  { width: 100px; }
+.level6 .r5  { width: 100px; }
+.level6 .r6  { width: 100px; }
+.level6 .r7  { width: 100px; }   /* เท่ากับห้อง 2 */
+.level6 .r8 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level6 .r9 { width: 100px; }
+.level6 .r10 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level6 .r11  { width: 100px; }
+.level6 .r12  { width: 110px; }
+
+/* ================= ชั้น 17 ================= */
+.floor.level5 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 (910px) */
+    height: 45px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level5 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level5 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level5 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level5 .r2  { width: 100px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level5 .r3  { width: 100px; }
+.level5 .r4  { width: 100px; }
+.level5 .r5  { width: 100px; }
+.level5 .r6  { width: 100px; }
+.level5 .r7  { width: 100px; }   /* เท่ากับห้อง 2 */
+.level5 .r8 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level5 .r9 { width: 100px; }
+.level5 .r10 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level5 .r11  { width: 100px; }
+.level5 .r12  { width: 110px; }
+
+/* ================= ชั้น 18 ================= */
+.floor.level4 {
+    width: 1220px;              /* กว้างกว่าชั้น 6 (910px) */
+    height: 45px;
+    background: #e3e3e3;
+    border: 1px solid #666;
+    display: flex;
+    box-sizing: border-box;
+
+    /* จัดให้อยู่กึ่งกลางชั้น 6 ที่กว้าง 910px */
+    margin: 0 auto;        /* 990 - 910 = 80 → ขยับครึ่ง = 40, รวม offset เดิม */
+    margin-top: 0;              /* ให้ชิดกับชั้น 6 ถ้าห่างก็ปรับเป็น -1px */
+}
+
+.level4 div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #666;
+    font-size: 12px;
+}
+
+.level4 div:last-child {
+    border-right: none;
+}
+
+/* ขนาดห้องตามที่สั่ง */
+.level4 .r1  { width: 110px; }   /* เล็กกว่า 2 นิดนึง */
+.level4 .r2  { width: 100px; }   /* ใหญ่กว่า 1 นิดนึง */
+.level4 .r3  { width: 100px; }
+.level4 .r4  { width: 100px; }
+.level4 .r5  { width: 100px; }
+.level4 .r6  { width: 100px; }
+.level4 .r7  { width: 100px; }   /* เท่ากับห้อง 2 */
+.level4 .r8 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level4 .r9 { width: 100px; }
+.level4 .r10 { width: 100px; }   /* เท่ากับห้อง 1 */
+.level4 .r11  { width: 100px; }
+.level4 .r12  { width: 110px; }
+
+/* ================= LEGEND (อธิบายสีห้อง) ================= */
+
+#Acontent {
+    position: relative;
+}
+
+.legend-block {
+    width: 260px;
+    padding: 15px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+
+    position: absolute;
+    right: 20px;      /* อยู่ในกรอบ */
+    top: 100px;     /* ระยะจากด้านบน */
+    z-index: 2000;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.legend-box {
+    width: 22px;
+    height: 18px;
+    border: 1px solid #555 !important;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+/* ================= UNIFIED ROOM COLORS (Legend & Floor Plan) ================= */
+
+/* แทนที่กลุ่ม .lg-xxx และ .type-xxx เดิมด้วยชุดนี้ครับ */
+.type-lux, .lg-lux   { background: #FF9900 !important; border: 1px solid #e68a00; }
+.type-roy, .lg-roy   { background: #ff9900 !important; border: 1px solid #e68a00; }
+.type-sus, .lg-sus   { background: #FFCC99 !important; border: 1px solid #f2b379; }
+.type-dls, .lg-dls   { background: #9ACD32 !important; border: 1px solid #86b32b; }
+.type-sps, .lg-sps   { background: #f8f8b8 !important; border: 1px solid #e1e1a2; }
+.type-sdl, .lg-sdl   { background: #b18cd3 !important; border: 1px solid #9a73bd; }
+.type-fam, .lg-fam   { background: #97bce4 !important; border: 1px solid #7ea5cf; }
+.type-condo, .lg-condo { background: #FFFF00 !important; border: 1px solid #e6e600; }
+
+/* สำหรับตึก B และประเภทอื่นๆ */
+.type-byd { background: #dfe8ff !important; border: 1px solid #8ba4f2; }
+.type-bam { background: #ffe1eb !important; border: 1px solid #f297b0; }
+.type-suc { background: #e3e3e3 !important; border: 1px solid #999; }
+
+/* Override all fixed type colors (SQL-only colors) */
+.room[class*="type-"],
+.room-b[class*="type-"] {
+  background: transparent !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* บังคับให้ตัวหนังสือในห้องอ่านง่ายขึ้น */
+.room, .legend-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1f2937; /* สีตัวอักษรเข้ม */
+}
+/* ================= PAGE NAVBAR ================= */
+.page-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 3000;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date-strip-wrapper {
+  max-width: 1200px;
+  margin: 16px auto 0;
+  padding: 0 20px;
+}
+.date-strip-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+.date-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.date-pill {
+  min-width: 36px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.date-pill:hover { border-color: #94a3b8; }
+.date-pill.active {
+  background: #0ea5e9;
+  color: white;
+  border-color: #0ea5e9;
+  box-shadow: 0 6px 12px rgba(14, 165, 233, 0.25);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-link {
+  color: #2563eb;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.nav-title h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.nav-title span {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.admin-btn {
+  background: #6b7280;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.admin-btn:hover {
+  opacity: 0.9;
+}
+.plan-wrapper {
+  padding-top: 40px;   /* ระยะห่างจาก navbar */
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow: auto;
+}
+/* ===== FINAL BORDER RULE (อย่าเขียนขอบซ้ำที่อื่น) ===== */
+.floor > div {
+    border-right: 1px solid #666;
+}
+
+.floor > div:last-child {
+    border-right: none;
+}
+/* ===== BUILDING B COLORS ===== */
+.type-suc {
+  background: #e3e3e3;
+  border: 1px solid #999;
+}
+.type-condo {
+  background: #fff59d;
+  border: 1px solid #e0c200;
+}
+.room {
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 600;
+    color: #111827;
+}
+
+.room .guest-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: #1f2937;
+}
+.floor-title {
+  font-weight: bold;
+  margin: 8px 0 4px;
+}
+.room-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+/* ========== ADMIN LOGIN MODAL ========== */
+/* แก้ไขส่วนนี้ใน style.css */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 🔥 ปรับ z-index ให้สูงกว่าลูกศร (ลูกศรเดิมน่าจะอยู่ที่ 9999) */
+    z-index: 10001 !important; 
+    backdrop-filter: blur(4px);
+}
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 320px;
+  text-align: center;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-box h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+#loginConfirm {
+  background: #2563eb;
+  color: white;
+}
+
+#loginCancel {
+  background: #9ca3af;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* แก้ให้ดึ๋งเฉพาะตัวห้องจริงๆ */
+.floor > div.room:hover, 
+.floor19 > div.room:hover,
+.two-line div.half:hover {
+    transform: scale(1.15) !important; /* ให้ห้องขยายใหญ่ขึ้น 15% */
+    z-index: 1000; /* ให้ลอยเด่นขึ้นมาทับเส้นข้างๆ */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4); /* เพิ่มเงาให้ดูมีมิติ */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.room-editor { width: 450px; text-align: left; }
+.input-group, .features-group, .curtain-group { margin-bottom: 12px; }
+.checkbox-grid { display: none; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 12px; }
+
+/* สีสำหรับห้องซ่อม */
+.status-repair { 
+    background: #4b5563 !important; 
+    color: white !important; 
+    border: 2px dashed #f87171 !important; 
+}
+
+.guest-label { font-size: 11px; display: block; margin-top: 2px; }
+.save-btn { background: #10b981 !important; color: white; padding: 10px; border-radius: 5px; cursor: pointer; border: none; }
+.cancel-btn { background: #6b7280 !important; color: white; padding: 10px; border-radius: 5px; cursor: pointer; border: none; }
+
+/* ================= FEATURE LEGEND (สัญลักษณ์พิเศษ) ================= */
+.legends-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.legend-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legend-title {
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #374151;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 4px;
+}
+
+.feat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+/* ดีไซน์กล่องสัญลักษณ์ */
+.feat-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.box-db { background-color: #ffd700; color: #000; } /* เหลือง */
+.box-triple { background-color: #ff00ff; color: #fff; } /* ชมพูบานเย็น */
+.box-tub { background-color: #dbeafe; color: #1e40af; } /* ฟ้าอ่อน */
+.box-nobal { 
+    background-color: #fff; 
+    color: #dc2626; 
+    border: 1px solid #999;
+    font-size: 12px;
+}
+
+/* ไอคอนลูกศร */
+.icon-connect {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: -2px;
+}
+/* =========================================
+   ส่วนเสริม: ดีไซน์ป้ายสัญลักษณ์ (Features Badge)
+   วางไว้ล่างสุดของไฟล์ css/style.css
+   ========================================= */
+
+/* โครงสร้างหลักของป้าย */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;          /* ปรับความสูงนิดนึงให้พอดีบรรทัด */
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+    margin: 0 1px;         /* ระยะห่างระหว่างป้าย */
+    line-height: 1;
+}
+
+/* สีของแต่ละป้าย (แก้ชื่อให้ตรงกับ HTML แล้ว) */
+.badge-db { 
+    background-color: #ffd700; 
+    color: #000; 
+} 
+
+.badge-triple { 
+    background-color: #ff00ff; /* สีบานเย็นตามที่ขอ */
+    color: #fff; 
+} 
+
+.badge-tub { 
+    background-color: #dbeafe; 
+    color: #1e40af; 
+} 
+
+.badge-nobal { 
+    background-color: #fff; 
+    color: #dc2626; 
+    border: 1px solid #999;
+    font-size: 11px;       /* ปรับขนาดตัวกากบาทให้พอดี */
+    padding: 0 4px;
+}
+
+/* ไอคอนลูกศร (Connecting) */
+.badge-conn {
+    background-color: transparent; /* ไม่เอาพื้นหลัง */
+    border: none;                  /* ไม่เอากรอบ */
+    color: #2563eb;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: -2px;          /* บีบลูกศรให้ชิดกันสวยๆ */
+    padding: 0;
+}
+
+
+
+/* จัดแถวข้อมูล */
+.info-row {
+    display: flex;
+    align-items: flex-start;
+}
+
+/* จุดสีวงกลม */
+.dot-tone {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+.earth-tone { background-color: #8b5a2b; } /* น้ำตาล */
+.blue-tone { background-color: #0ea5e9; }  /* ฟ้าสดใส */
+.grey-tone { background-color: #9ca3af; }  /* เทา */
+/* ============================================================
+   🔥 FINAL FIX: บังคับกล่องซ้าย-ขวา ให้ติดขอบจอ (วางล่างสุดของไฟล์)
+   ============================================================ */
+
+/* 1. ปลดล็อคกล่องเนื้อหา (สำคัญมาก! ตัวนี้คือตัวที่เคยขังกล่องไว้) */
+#Acontent {
+    position: static !important; /* ยกเลิก relative ทิ้งไปเลย */
+}
+
+/* 2. กล่องขวา (Legend) -> บังคับติดขอบจอขวา */
+.legend-block {
+    position: fixed !important;  /* ยึดติดหน้าจอ ไม่เลื่อนตามตึก */
+    top: 110px !important;       /* ความสูงจากด้านบน (หลบเมนูบาร์) */
+    right: 20px !important;      /* ชิดขวา 20px */
+    left: auto !important;       /* ยกเลิกค่าซ้าย */
+    z-index: 4000 !important;    /* ลอยเหนือทุกอย่าง */
+}
+
+/* 3. กล่องซ้าย (Info) -> บังคับติดขอบจอซ้าย */
+.legend-block.left-info-panel {
+    position: fixed !important;  /* ยึดติดหน้าจอ */
+    top: 110px !important;       /* ความสูงเท่าฝั่งขวา */
+    left: 20px !important;       /* ชิดซ้าย 20px */
+    right: auto !important;      /* ยกเลิกค่าขวา */
+    z-index: 4000 !important;
+}  
+/* =========================================
+   🔥 ROOM FEATURES BADGES (ไอคอนในห้อง)
+   ========================================= */
+
+/* กล่องรวมไอคอน (จะอยู่บรรทัดล่างสุดของห้อง) */
+.room-badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 2px;
+    width: 100%;
+}
+
+/* ดีไซน์พื้นฐานของไอคอน */
+.b-icon {
+    font-size: 9px;
+    font-weight: 900;
+    padding: 0 3px;
+    border-radius: 2px;
+    line-height: 1.2;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* 🟡 DB: Double Bed (เหลือง) */
+.b-db { background-color: #ffd700; color: #000; border-color: #e6c200; }
+
+/* 🟣 TP: Triple Bed (ชมพูบานเย็น) */
+.b-trip { background-color: #ff00ff; color: #fff; border-color: #cc00cc; }
+
+/* 🔵 TUB: Bath Tub (ฟ้าอ่อน) */
+.b-tub { background-color: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+
+/* ↔ CONN: Connecting (ลูกศรฟ้า ไม่มีพื้นหลัง) */
+.b-conn { 
+    background: transparent; 
+    border: none; 
+    color: #007bff; 
+    font-size: 14px; 
+    letter-spacing: -1px;
+    padding: 0;
+}
+
+/* ❌ NO BAL: No Balcony (กากบาทแดง) */
+.b-nobal { 
+    background: #fff; 
+    border: 1px solid #999; 
+    color: #dc2626; 
+    padding: 0 4px;
+}
+/* =========================================
+   🔥 จัดระเบียบไอคอนในห้อง (Room Badges Layout)
+   วางล่างสุดของ style.css
+   ========================================= */
+
+/* 1. บังคับให้ห้องเป็นฐานอ้างอิง (เพื่อจะแปะไอคอนตามมุมได้) */
+.room, .half, .floor > div {
+    position: relative !important; 
+    overflow: visible !important; /* ให้ลูกศร connecting ลอยข้ามเส้นได้ */
+}
+
+/* 2. มุมขวาบน (สำหรับ DB, Triple) */
+.badges-top-right {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: flex;
+    flex-direction: column; /* เรียงลงมา */
+    align-items: flex-end;
+    gap: 1px;
+    z-index: 10;
+}
+
+/* 3. มุมซ้ายล่าง (สำหรับ TUB, No Balcony) */
+.badges-bottom-left {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    display: flex;
+    flex-direction: row; /* เรียงแนวนอน */
+    align-items: flex-end;
+    gap: 2px;
+    z-index: 10;
+}
+
+/* 4. ลูกศร Connecting (ลอยอยู่ตรงกลางซ้าย/ขวา) */
+.badge-conn-float {
+    color: #2563eb;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: -2px;
+    position: absolute;
+    bottom: 4px; /* วางแถวๆ เดียวกับ TUB */
+    left: 25px;  /* ขยับหลบ TUB นิดนึง */
+    z-index: 10;
+    line-height: 1;
+}
+
+/* ปรับขนาดไอคอนให้จิ๋วแต่แจ๋ว (เหมือนต้นฉบับ) */
+.b-icon {
+    font-size: 8px;
+    padding: 1px 3px;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+/* =========================================
+   🚑 EMERGENCY FIX: กู้ชีพเส้นตาราง + ลบขีดไส้ใน
+   (วางทับอันเก่าที่อยู่ล่างสุดได้เลย)
+   ========================================= */
+
+/* 1. บังคับให้ "กล่องห้อง" (Grid Cells) กลับมามีเส้นขอบขวา */
+.floor > div, 
+.floor .room, 
+.floor .half,
+.floor19 > div, .level18 > div, .level17 > div, /* ดักทุกชั้น */
+.level16 > div, .level15 > div, .level14 > div,
+.level12 > div, .level11 > div, .level10 > div,
+.level9 > div, .level8 > div, .level7 > div,
+.level6 > div, .level5 > div, .level4 > div {
+    border-right: 1px solid #666 !important;
+}
+
+/* 2. ห้องสุดท้ายของแถว ต้องไม่มีเส้นขอบขวา (ไม่งั้นเส้นจะเบิ้ล) */
+.floor > div:last-child,
+.floor .room:last-child,
+.floor .half:last-child,
+.floor19 > div:last-child, 
+.level18 > div:last-child {
+    border-right: none !important;
+}
+
+/* 3. ลบเส้นขอบเฉพาะ "ไส้ใน" (ชื่อแขก/Type/ไอคอน) เท่านั้น */
+.room-content, 
+.room-content div,
+.badges-top-right, 
+.badges-bottom-left {
+    border: none !important;
+}
+
+/* 4. ปรับ Layout ให้ชื่อ Type กับ เลขห้อง สวยงาม */
+.room-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      gap: 2px;
+  }
+
+.room-content .room-num {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.room-content .room-type {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #1f2937;
+}
+
+/* ================= Room Type Select (Custom) ================= */
+.room-type-select {
+    position: relative;
+}
+
+.room-type-select__btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #111827;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.room-type-select__color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.25);
+    background: #e5e7eb;
+    flex: 0 0 16px;
+}
+
+.room-type-select__chev {
+    margin-left: auto;
+    color: #6b7280;
+}
+
+.room-type-select__list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    max-height: min(30vh, 220px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    z-index: 50;
+    padding: 6px;
+}
+
+/* Let dropdown render outside the modal while still scrollable */
+#roomEditModal > div {
+    overflow: visible !important;
+}
+
+.room-type-select__item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #111827;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.room-type-select__item:hover {
+    background: #f3f4f6;
+}
+
+.room-type-select__text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ================= Login Modal (Shared with Index) ================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: white;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    width: 360px;
+    text-align: center;
+    animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ================= Dashboard Summary Modal ================= */
+.dashboard-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9998;
+    background: #0ea5e9;
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 18px;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 24px rgba(14, 165, 233, 0.25);
+    cursor: pointer;
+}
+
+.dashboard-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+}
+.dashboard-modal.hidden { display: none; }
+
+.dashboard-modal__panel {
+    width: min(980px, 96vw);
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e5e7eb;
+    gap: 12px;
+}
+
+.dashboard-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.dashboard-modal__subtitle {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.dashboard-modal__actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dashboard-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5f5;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.dashboard-btn--primary {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    color: #ffffff;
+}
+
+.dashboard-btn__icon {
+    width: 18px;
+    height: 18px;
+    color: currentColor;
+}
+
+.dashboard-modal__content {
+    padding: 20px 22px 26px;
+    overflow: auto;
+}
+
+.dashboard-analytics {
+    display: block;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-analytic-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 240px;
+}
+
+.dashboard-card__header {
+    font-weight: 800;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.dashboard-chart-wrap {
+    position: relative;
+    height: 220px;
+}
+
+.dashboard-chart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.dashboard-legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #475569;
+}
+
+.dashboard-legend__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.dashboard-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dashboard-progress__bar {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.dashboard-progress__fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.dashboard-progress__text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #475569;
+    font-weight: 700;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.dashboard-table-wrap {
+    width: 100%;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 6px;
+    text-align: left;
+}
+
+.dashboard-table th {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.dashboard-table__color {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.2);
+    margin-right: 6px;
+}
+
+@media (max-width: 960px) {
+    .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+.dashboard-section {
+    margin-bottom: 22px;
+}
+
+.dashboard-section__title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px;
+}
+
+.dashboard-cover__title {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.dashboard-plan {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: visible;
+    padding: 0;
+    --plan-scale: 1;
+    --plan-scale-print: var(--plan-scale);
+    min-height: 60vh;
+}
+
+.dashboard-plan .building {
+    transform-origin: top center;
+    transform: scale(var(--plan-scale-print));
+}
+
+.dashboard-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.dashboard-card__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 13px;
+     color: #0f172a;
+}
+
+.dashboard-card__rooms {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.4;
+}
+
+@media print {
+    body { margin: 0; }
+    @page { size: A4 portrait; margin: 0; }
+    body.print-report,
+    body.print-report * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .dashboard-fab,
+    .dashboard-modal__actions,
+    .page-navbar,
+    .legend-block,
+    .legend-block.left-info-panel {
+        display: none !important;
+    }
+    body.print-report > *:not(.plan-wrapper):not(.building-b-wrapper) { display: none !important; }
+    body.print-report .plan-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
+        justify-content: center !important;
+        height: auto !important;
+        max-height: none !important;
+        page-break-after: auto;
+        break-after: auto;
+    }
+    body.print-report .building,
+    body.print-report .building-plan {
+        transform-origin: top left !important;
+        transform: translate(var(--print-rotate-tx, 0px), var(--print-rotate-ty, 0px)) rotate(-90deg) scale(var(--print-rotate-scale, 1)) !important;
+        font-family: 'Inter','Segoe UI Symbol','Noto Sans Symbols',sans-serif;
+    }
+    body.print-report .floor > div,
+    body.print-report .floor19 > div,
+    body.print-report .floor.small .half,
+    body.print-report .floor.large {
+        flex-direction: column;
+        line-height: 1.15;
+        text-align: center;
+    }
+    body.print-report .building-b-wrapper {
+        transform-origin: top left !important;
+        transform: translate(var(--print-rotate-tx, 0px), var(--print-rotate-ty, 0px)) rotate(-90deg) scale(var(--print-rotate-scale, 1)) !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+    body.print-report .room,
+    body.print-report .room-b,
+    body.print-report .half,
+    body.print-report .floor > div,
+    body.print-report .floor19 > div {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    body.print-report .ap-badge,
+    body.print-report .filter-icon {
+        display: grid !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    body.print-report #dashboardModal,
+    body.print-report #dashboardModal * {
+        visibility: hidden !important;
+    }
+    body.print-report #dashboardModal,
+    body.print-report #dashboardModal.hidden {
+        display: none !important;
+    }
+    body.print-report .dashboard-modal__panel {
+        margin-top: 8mm;
+    }
+    body.print-report .dashboard-modal__panel {
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+    }
+    body.print-report .dashboard-modal__header { display: none !important; }
+    body.print-report .dashboard-modal__content { padding: 0; overflow: visible; }
+    body.print-report .dashboard-analytics,
+    body.print-report .dashboard-summary-row,
+    body.print-report .dashboard-grid,
+    body.print-report .dashboard-analytic-card,
+    body.print-report .dashboard-table-wrap,
+    body.print-report .dashboard-table,
+    body.print-report .dashboard-table tbody,
+    body.print-report .dashboard-table tr {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+    body.print-report .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        break-inside: auto;
+    }
+    body.print-report .dashboard-summary-row {
+        gap: 8px;
+    }
+    body.print-report .sum-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    body.print-report .dashboard-analytic-card {
+        padding: 10px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        min-height: 0;
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+    body.print-report .dashboard-analytic-card--wide {
+        grid-column: 1 / -1;
+        min-height: 0;
+    }
+    body.print-report .dashboard-chart-wrap {
+        height: 120px;
+        min-height: 0;
+    }
+    body.print-report .dashboard-table th,
+    body.print-report .dashboard-table td {
+        padding: 6px 5px;
+        font-size: 11px;
+    }
+    /* Keep table semantics in print so header/columns stay aligned */
+    body.print-report .dashboard-table-wrap {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    body.print-report .dashboard-table {
+        width: 100% !important;
+        table-layout: auto !important;
+    }
+    body.print-report .dashboard-table tbody {
+        display: table-row-group !important;
+    }
+    body.print-report .dashboard-table tbody tr {
+        display: table-row !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+@media print {
+    body.print-plan,
+    body.print-plan * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    body.print-plan > *:not(.plan-wrapper):not(#dashboardModal):not(#printMaintPage) { display: none !important; }
+    body.print-plan .page-navbar,
+    body.print-plan .dashboard-fab,
+    body.print-plan #adminModal,
+    body.print-plan #roomEditModal,
+    body.print-plan #roomInfoModal,
+    body.print-plan #addItemModal {
+        display: none !important;
+    }
+    body.print-plan .plan-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        overflow: visible !important;
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+    body.print-plan .building,
+    body.print-plan .building-plan,
+    body.print-plan .building-b-wrapper {
+        transform-origin: top left !important;
+        transform: translate(var(--print-rotate-tx, 0px), var(--print-rotate-ty, 0px)) rotate(-90deg) scale(var(--print-rotate-scale, 1)) !important;
+    }
+    body.print-plan .room,
+    body.print-plan .room-b,
+    body.print-plan .half,
+    body.print-plan .floor > div,
+    body.print-plan .floor19 > div {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Sheet 2: show only Active Maintenance Tasks card */
+    body.print-plan #dashboardModal {
+        display: none !important;
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        page-break-before: always !important;
+        break-before: page !important;
+    }
+    body.print-plan #dashboardModal.hidden {
+        display: none !important;
+    }
+    body.print-plan #dashboardModal .dashboard-modal__panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+    }
+    body.print-plan #dashboardModal .dashboard-modal__content,
+    body.print-plan #dashboardModal .dashboard-analytics {
+        display: block !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+    body.print-plan #dashboardModal .dashboard-modal__header,
+    body.print-plan #dashboardModal #dynamicSummaryRow,
+    body.print-plan #dashboardModal .dashboard-grid {
+        display: none !important;
+    }
+    body.print-plan #dashboardModal #maintTaskCard {
+        display: block !important;
+        margin-top: 0 !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+    body.print-plan #dashboardModal .dashboard-table-wrap {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    body.print-plan #dashboardModal .dashboard-table {
+        width: 100% !important;
+        table-layout: auto !important;
+    }
+    body.print-plan #dashboardModal .dashboard-table tbody tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    body.print-plan #printMaintPage {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 7mm 0 0 0 !important;
+        page-break-before: auto !important;
+        break-before: auto !important;
+    }
+    body.print-plan #printMaintPage .dashboard-analytic-card {
+        display: block !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        min-height: auto !important;
+        background: #ffffff !important;
+    }
+    body.print-plan #printMaintPage .dashboard-table-wrap {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+}
+/* =========================================
+   🔥 CONNECTING ARROW (แบบตัวหนังสือ ↔ ยืดเอา)
+   ========================================= */
+
+/* ================= ↔ PRO CONNECTING ARROW (หัว 2 ด้าน) ================= */
+
+.conn-arrow {
+    position: absolute;
+    top: 50%;
+    width: 32px;          /* ความยาวเส้นเชื่อม */
+    height: 2px;          /* ความหนาเส้น */
+    background-color: #2563eb; 
+    transform: translateY(-50%);
+    z-index: 9999 !important;
+    pointer-events: none;
+    /* บังคับซ่อนตัวหนังสือ ↔ เดิมที่อาจหลงเหลือ */
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+/* สร้างหัวลูกศรด้วยการใช้ทั้ง ::before และ ::after ในอันเดียว */
+.conn-arrow::before, 
+.conn-arrow::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+}
+
+/* หัวลูกศรฝั่งซ้าย */
+.conn-arrow::before {
+    left: -2px;
+    border-right: 8px solid #2563eb; 
+}
+
+/* หัวลูกศรฝั่งขวา */
+.conn-arrow::after {
+    right: -2px;
+    border-left: 8px solid #2563eb; 
+}
+
+/* จัดตำแหน่งให้อยู่กึ่งกลางรอยต่อห้องพอดี */
+.conn-to-right { right: -16px; }
+.conn-to-left { left: -16px; }
+
+/* ยอมให้ลูกศรล้นออกนอกขอบห้องได้ */
+.room, .half, .room-content {
+    overflow: visible !important; 
+}
+/* =========================================
+   🔥 LEFT PANEL V.2 (แยกหมวดหมู่ชัดเจน)
+   ========================================= */
+
+/* หัวข้อหมวดหมู่ (เช่น 1. ผ้าม่าน) */
+.cat-header {
+    font-size: 11px;
+    font-weight: 800;
+    color: #1f2937;
+    background-color: #f3f4f6;
+    padding: 3px 6px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    border-left: 3px solid #2563eb; /* ขีดสีฟ้าข้างหน้า */
+}
+
+/* กล่องจำนวนห้องเล็กๆ (47 Rooms) */
+.count-badge {
+    border: 1px solid #374151;
+    color: #1f2937;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 1px 4px;
+    border-radius: 3px;
+    min-width: 55px;
+    text-align: center;
+    background: #fff;
+}
+
+/* ปรับปรุงกล่องซ้ายให้ดูแน่นขึ้น */
+.legend-block.left-info-panel {
+    padding: 12px; /* ลด padding นิดนึงจะได้ไม่กินที่ */
+    width: 240px;  /* ปรับความกว้างให้พอดีคำ */
+}
+/* ================= BUILDING B (ANNEX) - FINAL FIX ================= */
+
+.building-b-wrapper {
+    /* กำหนดความกว้างรวม = 10 ห้อง x 90px = 900px */
+    width: 900px;
+    margin: 40px auto;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+.floor-row {
+    display: grid;
+    /* แบ่ง 10 คอลัมน์ คอลัมน์ละ 90px เป๊ะๆ */
+    grid-template-columns: repeat(10, 90px);
+    
+    /* 🔥 Key: ดึงขึ้น -1px เพื่อให้เส้นขอบทับกัน (ไม่เบิ้ล) */
+    margin-top: -1px; 
+    
+    /* จัดให้อยู่กลาง */
+    justify-content: center;
+}
+
+.room-b {
+    height: 55px; /* ความสูงห้อง */
+    
+    /* เส้นขอบสีดำ 1px */
+    border: 1px solid #000; 
+    
+    /* 🔥 Key: ดึงซ้าย -1px เพื่อให้เส้นขอบแนวตั้งทับกัน */
+    margin-left: -1px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1; /* ให้ห้องอยู่ชั้นปกติ */
+}
+
+/* พื้นที่ว่าง (Empty) - ไม่มีสี ไม่มีขอบ */
+.room-empty {
+    border: none;
+    background: transparent;
+    /* ต้องมี margin เพื่อชดเชย grid ที่ดึงกันอยู่ */
+    margin-left: -1px; 
+}
+
+/* ตัวเลขห้อง */
+.r-num {
+    font-weight: bold;
+    font-size: 14px;
+    color: #000;
+}
+
+/* ชื่อแขก */
+.r-guest {
+    font-size: 11px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* ================= COLORS (ดูดสีจากรูปต้นฉบับ) ================= */
+
+/* ห้อง SUC (สีเทาอมเบจ) */
+.type-suc {
+    background-color: #E5E0D4 !important;
+}
+
+/* ห้อง Condo (สีเหลืองสด) */
+.type-condo {
+    background-color: #FFFF00 !important;
+}
+
+/* Hover Effect (ชี้แล้วเด้ง) */
+.room-b:hover {
+    z-index: 100; /* ลอยทับเพื่อน */
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    cursor: pointer;
+    background-color: #fff !important; /* เปลี่ยนสีตอนชี้ให้รู้ว่ากดได้ */
+    transition: 0.1s;
+}
+/* ================= LEGEND FOR BUILDING B ================= */
+
+.legend-b-container {
+    display: flex;
+    justify-content: space-between; /* แยกซ้าย-ขวา */
+    align-items: flex-start;
+    width: 600px; /* ความกว้างของโซน Legend */
+    margin: 40px auto 0; /* เว้นระยะห่างจากตัวตึก */
+    padding: 0 20px;
+}
+
+.legend-box-b {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.legend-title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+    text-decoration: underline;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.count-box {
+    border: 1px solid #000;
+    padding: 4px 8px;
+    text-align: center;
+    background: #fff;
+    min-width: 80px;
+    font-size: 12px;
+}
+/* ================= BADGES (BED TYPES) ================= */
+
+/* ตำแหน่งป้ายในห้อง (มุมขวาล่าง) */
+.bed-badge {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    font-size: 8px; /* ตัวเล็กจิ๋ว */
+    font-weight: bold;
+    padding: 1px 3px;
+    border: 1px solid rgba(0,0,0,0.3);
+    line-height: 1;
+}
+
+/* สี DB (Double Bed) - เหลือง */
+.bg-db {
+    background-color: #FFFF00;
+    color: #000;
+    border-color: #d4d400;
+}
+
+/* สี Triple (3 เตียง) - ชมพูบานเย็น */
+.bg-triple {
+    background-color: #FF00FF;
+    color: #fff; /* ตัวหนังสือขาวจะได้อ่านง่าย */
+    border-color: #cc00cc;
+}
+
+/* ปรับ Legend ให้รองรับไอคอนใหม่ */
+.legend-icon-box {
+    width: 20px; 
+    height: 14px; 
+    display: inline-block; 
+    text-align: center;
+    font-size: 9px;
+    font-weight: bold;
+    border: 1px solid #666;
+    margin-right: 5px;
+}
+/* ================= MODAL STYLES (หน้าต่างเด้ง) ================= */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* พื้นหลังดำจางๆ */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================= EDITOR MODAL STYLE (TUK A STYLE) ================= */
+
+/* ใช้ตัวนี้แทน .modal-box เดิม ถ้าอยากให้กว้าง */
+.room-editor { 
+    width: 450px !important; /* บังคับกว้าง 450px */
+    text-align: left;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.input-group label {
+    font-weight: bold;
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.input-group input, .input-group select {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+/* สี badge ใน Popup ให้เห็นชัดๆ */
+.badge-db { background: #FFFF00; color:#000; padding:0 3px; font-size:10px; border:1px solid #999; }
+.badge-triple { background: #FF00FF; color:#fff; padding:0 3px; font-size:10px; border:1px solid #999; }
+/* ================= MODAL DECORATION (LIKE BLDG A) ================= */
+
+/* หัวข้อกลุ่ม */
+.group-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* กริดวางปุ่มเลือกเตียง */
+.bed-option-grid {
+    display: none;
+    grid-template-columns: 1fr 1fr 1fr; /* แบ่ง 3 ช่องเท่ากัน */
+    gap: 10px;
+}
+
+/* ตัวกล่องตัวเลือก (Card) */
+.bed-option {
+    position: relative;
+    cursor: pointer;
+}
+
+/* ซ่อนปุ่ม Radio เดิมทิ้งไป */
+.bed-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+/* ดีไซน์กล่องข้างใน */
+.option-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e5e7eb; /* ขอบสีเทาอ่อน */
+    border-radius: 8px;
+    padding: 10px;
+    height: 100%;
+    transition: all 0.2s;
+    background: #f9fafb;
+}
+
+/* เมื่อเอาเมาส์ชี้ */
+.bed-option:hover .option-content {
+    border-color: #9ca3af;
+    background: #f3f4f6;
+}
+
+/* 🔥 เมื่อถูกเลือก (Checked) - เปลี่ยนสีขอบและพื้น */
+.bed-option input[type="radio"]:checked + .option-content {
+    border-color: #2563eb; /* ขอบน้ำเงิน */
+    background: #eff6ff;   /* พื้นฟ้าอ่อน */
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.1);
+}
+
+.option-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-top: 4px;
+}
+
+.option-desc {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+/* ตัวอย่างป้ายในกล่องเลือก */
+.badge-preview {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+    margin-bottom: 4px;
+}
+
+/* ปรับแต่งช่อง Input อื่นๆ ให้ดูดีขึ้น */
+.modal-box.room-editor input[type="text"],
+.modal-box.room-editor select {
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    padding: 10px;
+    border-radius: 6px;
+    transition: border-color 0.2s;
+}
+
+.modal-box.room-editor input[type="text"]:focus,
+.modal-box.room-editor select:focus {
+    border-color: #2563eb;
+    outline: none;
+    background: #fff;
+}
+/* ================= PRO MODAL THEME (ORANGE HEADER) ================= */
+
+/* กล่องหลัก */
+.room-editor-pro {
+    width: 420px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 0; /* เอา Padding ออก เพราะจะจัดการเอง */
+    overflow: hidden; /* เพื่อให้หัวสีส้มไม่ล้นขอบโค้ง */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: left;
+    position: relative;
+}
+
+/* ส่วนหัวสีส้ม */
+.modal-header {
+    background: #ea580c; /* สีส้มเข้ม (Orange-600) */
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: white !important;
+}
+
+.modal-header span#modalRoomNum {
+    color: #fff !important; /* บังคับเลขห้องสีขาว */
+    text-decoration: underline;
+}
+
+/* ปุ่มปิด X */
+.close-icon {
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+.close-icon:hover { opacity: 1; }
+
+/* เนื้อหาข้างใน */
+.modal-body {
+    padding: 20px;
+}
+
+/* ปรับ Input ให้โค้งมนสวยๆ */
+.modal-body input[type="text"], 
+.modal-body select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.modal-body input:focus, 
+.modal-body select:focus {
+    outline: none;
+    border-color: #ea580c; /* โฟกัสเป็นสีส้ม */
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+}
+
+.input-group label, .group-label {
+    font-weight: bold;
+    color: #374151;
+    font-size: 13px;
+}
+
+/* Footer ด้านล่าง (ปุ่มขวาสุด) */
+.modal-footer {
+    padding: 15px 20px;
+    background: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end; /* ดันปุ่มไปขวา */
+    gap: 10px;
+}
+
+/* ปุ่ม Cancel (สีเทา) */
+.cancel-btn {
+    background: #e5e7eb !important;
+    color: #374151 !important;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.cancel-btn:hover { background: #d1d5db !important; }
+
+/* ปุ่ม Save (สีเขียว - เหมือนรูปต้นฉบับ) */
+.save-btn {
+    background: #10b981 !important; /* เขียว Emerald */
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+.save-btn:hover { background: #059669 !important; }
+
+/* ปรับ Grid ปุ่มเตียงให้เข้ากับธีมใหม่ */
+.bed-option-grid {
+    margin-top: 5px;
+}
+.option-content {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+}
+.bed-option input[type="radio"]:checked + .option-content {
+    border-color: #ea580c; /* เลือกแล้วขอบส้ม */
+    background: #fff7ed;   /* พื้นส้มอ่อน */
+    box-shadow: none;
+}
+/* ค้นหา .icon-circle เดิม แล้วเปลี่ยนเป็นแบบนี้ครับ */
+.icon-circle {
+    width: 60px; 
+    height: 60px;
+    margin: 0 auto 15px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+
+/* เพิ่มส่วนนี้เข้าไปเพื่อให้ SVG ขยายเต็ม */
+.icon-circle svg, 
+.icon-circle img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain;
+    /* เพิ่มเงาเล็กน้อยเพื่อให้ไอคอนดูลอย */
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+}
+/* ================= AP / WIFI ICON ================= */
+.ap-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 20;
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9999px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    display: grid;
+    place-items: center;
+}
+
+.ap-badge::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    border: 1px solid #e2e8f0;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.8);
+}
+
+.ap-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #3b82f6;
+    box-shadow: 0 0 6px rgba(59,130,246,0.8);
+}
+.is-active-target {
+    opacity: 1 !important; /* สว่างเต็มร้อย */
+    filter: none !important; /* ล้าง grayscale ทิ้งให้หมด */
+    z-index: 9999 !important; /* พุ่งขึ้นมาอยู่ชั้นบนสุด */
+    transform: scale(1.1) !important; /* ขยายใหญ่ให้เห็นชัดๆ */
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.9); /* ใส่รัศมีรอบห้อง */
+}
+
+/* ห้องที่ match */
+.room-matched {
+    filter: none;
+    transform: scale(1.05);
+    z-index: 5;
+    transition: all 0.25s ease;
+}
+
+/* icon มุมห้อง */
+.maint-icon {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.15);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    line-height: 1;
+    pointer-events: auto;
+}
+
+.maint-icon::after {
+    content: attr(data-info);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(31, 41, 55, 0.95);
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: pre-line;
+    width: max-content;
+    max-width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.maint-icon::before {
+    content: "";
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(31, 41, 55, 0.95) transparent transparent transparent;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.maint-icon.is-open::after,
+.maint-icon.is-open::before {
+    opacity: 1;
+}
+
+/* Resolved mark: show at right side inside room */
+.resolved-thumb {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 22px;
+    height: 22px;
+    background-image: url('../img/check.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: none;
+    box-shadow: none;
+    pointer-events: none;
+    z-index: 35;
+}
+
+.item-note-sheet {
+    grid-column: 1 / -1;
+}
+
+/* Filter highlight icon (top-left) */
+.filter-icon {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.15);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    line-height: 1;
+    pointer-events: none;
+}
+/* =================================================================
+   🔥 GLOBAL FIX: แก้ปัญหาลูกศร Connect ขาด/โดนทับ (ใช้ได้ทุกห้องทั่วโลก)
+   ================================================================= */
+
+/* 1. สั่งเปิดกรอบทุกห้อง ห้ามตัดส่วนเกินทิ้ง (แก้ลูกศรขาดครึ่ง) */
+.room, .half, .floor > div, 
+.r1, .r2, .r3, .r4, .r5, .r6, .r7, .r8, .r9, .r10, .r11, .r12 {
+    overflow: visible !important; 
+    position: relative !important;
+}
+
+/* 2. ดันตัวลูกศรให้ลอยเหนือทุกสิ่งในจักรวาล */
+/* ================= ↔ CONNECTING ARROW (หัวลูกศร 2 ด้าน) ================= */
+
+.conn-arrow {
+    position: absolute;
+    top: 50%;
+    width: 40px;          /* ความยาวเส้นเชื่อม */
+    height: 2px;          /* ความหนาเส้นเชื่อม */
+    background-color: #2563eb; /* สีน้ำเงิน */
+    transform: translateY(-50%);
+    z-index: 9999 !important; /* ดันให้ลอยทับเส้นขอบห้องทุกเส้น */
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* สร้างหัวลูกศรทั้งสองด้านด้วยการใช้ ::before และ ::after */
+.conn-arrow::before,
+.conn-arrow::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+}
+
+/* หัวลูกศรด้านซ้าย */
+.conn-arrow::before {
+    left: -2px;
+    border-right: 8px solid #2563eb;
+}
+
+/* หัวลูกศรด้านขวา */
+.conn-arrow::after {
+    right: -2px;
+    border-left: 8px solid #2563eb;
+}
+
+/* จัดตำแหน่งลูกศรให้อยู่กึ่งกลางระหว่างรอยต่อห้อง */
+.conn-to-right { 
+    right: -20px; /* ขยับไปทางขวาครึ่งหนึ่งของความกว้างลูกศร */
+}
+
+.conn-to-left { 
+    left: -20px;  /* ขยับไปทางซ้ายครึ่งหนึ่งของความกว้างลูกศร */
+}
+/* ================= TOOLTIP DESIGN (แถบสีดำตอนชี้) ================= */
+
+/* เมื่อเอาเมาส์ชี้ที่ไอคอน AP */
+.ap-badge {
+    position: absolute;
+}
+
+/* สร้างกล่องสีดำ */
+/* สร้างสามเหลี่ยมเล็กๆ ชี้ลง */
+/* จัดการสไตล์ปุ่ม Admin บน Navbar ให้สมดุล */
+#admin-btn-canva {
+    position: relative !important; /* บังคับให้ไม่ลอย (Fixed) */
+    bottom: auto !important;
+    right: auto !important;
+    margin: 0 !important;
+    white-space: nowrap; /* ห้ามตัวหนังสือขึ้นบรรทัดใหม่ */
+    height: 36px; /* ปรับความสูงให้ใกล้เคียงปุ่มข้างๆ */
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+/* ปรับระยะห่างบน Navbar */
+.page-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+}
+/* ================= 🍊 ORANGE EDIT MODE & BUTTON SYNC ================= */
+
+/* 1. กำหนดโครงสร้างพื้นฐานให้ปุ่มส้ม */
+/* Shared button shape for navbar (shape only) */
+.nav-btn-shape {
+    height: 36px !important;
+    padding: 0 16px !important;
+    border-radius: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.edit-mode-base {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    height: 36px;            /* 🔥 บังคับความสูงให้เท่ากับปุ่มม่วง/เทา */
+    border-radius: 10px;    /* 🔥 ความมนเท่ากับปุ่มอื่น */
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #d1d5db;
+    background-color: #f3f4f6; /* เริ่มต้นเป็นสีเทาอ่อนเหมือนปุ่ม Staff */
+    color: #374151;
+}
+
+/* 2. เมื่อเปิดใช้งาน (Active) -> เปลี่ยนเป็นสีส้ม */
+.btn-edit-on {
+    background-color: #ea580c !important; /* สีส้มเข้ม (Orange-600) */
+    border-color: #ea580c !important;
+    color: #ffffff !important;            /* ตัวหนังสือขาว */
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+}
+
+/* 3. ปรับขนาดปุ่มม่วงและเทาให้สูงเท่ากันเป๊ะ 36px */
+#admin-btn-canva, .admin-btn {
+    height: 36px !important;
+    border-radius: 10px !important;
+    display: flex;
+    align-items: center;
+    padding: 0 16px !important;
+    font-size: 13px !important;
+}
+/* ปรับให้การ์ดเล็กด้านซ้ายดูดีขึ้น */
+.filter-card-mini {
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+.filter-card-mini:hover {
+    transform: translateX(5px);
+    background-color: white;
+}
+.filter-card-mini.active {
+    border-color: #3b82f6;
+    background-color: white;
+}
+
+/* จัดระยะผังตึกให้ขยับมาทางขวาเพื่อหลบเมนูซ้าย */
+.plan-wrapper {
+    margin-left: 280px !important; /* เว้นที่ให้แถบเมนูซ้าย */
+    justify-content: flex-start !important;
+    padding-top: 40px;
+}
+/* แต่งไอคอน UniFi ให้มีออร่าสีฟ้า */
+.ap-badge {
+    transition: all 0.3s ease;
+}
+
+.ap-badge:hover {
+    transform: none;
+    filter: none;
+}
+/* ================= FINAL COLOR FIX (แก้ห้องเด้งแล้วสีหาย) ================= */
+
+/* 1. ห้องที่ไม่ถูกเลือก (จาง + ขาวดำ) */
+html body .dimmed {
+    opacity: 0.1 !important;          
+    filter: grayscale(100%) !important; 
+    pointer-events: none !important;
+    z-index: 0 !important;
+    transform: scale(0.95) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* 2. ห้องที่เลือก (ต้องเด้ง + ห้ามขาว + ต้องมีสีเดิม) */
+html body .room-active-highlight {
+    opacity: 1 !important;
+    filter: grayscale(0%) !important;
+    transform: scale(1.15) !important;
+    z-index: 9999 !important;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4) !important;
+    border: 2px solid #2563eb !important;
+    /* ในนี้ต้องไม่มี background-color: #fff */
+}
+
+/* 3. 🔥 บังคับสีห้องกลับคืนมา (กันเหนียวสูงสุด) */
+html body .room-active-highlight.type-lux { background: #FF9900 !important; }
+html body .room-active-highlight.type-roy { background: #ff9900 !important; }
+html body .room-active-highlight.type-sus { background: #FFCC99 !important; }
+html body .room-active-highlight.type-dls { background: #9ACD32 !important; }
+html body .room-active-highlight.type-sps { background: #f8f8b8 !important; }
+html body .room-active-highlight.type-sdl { background: #b18cd3 !important; }
+html body .room-active-highlight.type-fam { background: #97bce4 !important; }
+html body .room-active-highlight.type-condo { background: #FFFF00 !important; }
+/* เพิ่มเผื่อตึก B */
+html body .room-active-highlight.type-suc { background: #e3e3e3 !important; }
+
+/* 4. ล้างค่าขยะ */
+.is-dimmed-force {
+    opacity: 0.08 !important;
+    filter: grayscale(100%) !important;
+    pointer-events: none !important;
+}
+
+
+
+
+
+/* Match Edit/Admin button shape to STAFF LOGIN */
+#edit-mode-btn, #admin-btn-canva {
+    height: 40px !important;
+    padding: 0 24px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+}
+
+/* Match Admin button on Building A to index style */
+#adminBtn {
+    height: auto !important;
+    padding: 10px 24px !important;
+    border-radius: 9999px !important;
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+}
+
+
+/* Prevent horizontal scrolling */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.plan-wrapper {
+    margin-left: 0 !important;
+    padding-left: 280px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+
+/* Center building between fixed side panels */
+.plan-wrapper {
+    padding-left: 300px !important;
+    padding-right: 300px !important;
+    justify-content: center !important;
+}
+
+.building {
+    display: inline-block;
+}
+#roomInfoModal {
+    z-index: 20000 !important;
+}
+.room-editor-pro {
+    position: relative;
+    z-index: 10;
+}
+
+.modal-header {
+    position: relative;
+    z-index: 20;
+}
+
+#closeInfoBtn {
+    position: relative;
+    z-index: 30;
+    pointer-events: auto;
+}
+
+/* ================= RESPONSIVE FIXES FOR LAPTOP ================= */
+@media (max-width: 1400px) {
+    .legend-block {
+        width: 230px;
+    }
+    .legend-block.left-info-panel {
+        width: 220px;
+    }
+    .plan-wrapper {
+        padding-left: 250px !important;
+        padding-right: 250px !important;
+    }
+}
+
+@media (max-width: 1200px) {
+    .plan-wrapper {
+        padding-left: 220px !important;
+        padding-right: 220px !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Make side panels stack instead of fixed to avoid overlap */
+    .legend-block,
+    .legend-block.left-info-panel {
+        position: static !important;
+        width: 100% !important;
+        max-width: 520px;
+        margin: 0 auto 16px;
+    }
+
+    .plan-wrapper {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        margin-left: 0 !important;
+        overflow-x: auto;
+    }
+
+    .building {
+        min-width: 1220px;
+    }
+}
+
+/* Building scale handled by JS for accurate fit */
+.building {
+    transform-origin: top center;
+    transition: transform 0.15s ease;
+}
+
+@media (max-width: 768px) {
+    .page-navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* === HARD OVERRIDE (last rule): AP tooltip must be white pill === */
+/* === FINAL OVERRIDE: AP tooltip must be white pill === */
+/* === Tooltip Match Service Status Card === */
+.maint-icon.is-open::after {
+    content: attr(data-info) !important;
+    position: absolute !important;
+    bottom: 125% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    padding: 6px 12px !important;
+    border-radius: 16px !important;
+    border: 2px solid #e2e8f0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    max-width: 240px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.08) !important;
+    z-index: 1000 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+/* AP tooltip = white pill (image 2) */
+.ap-badge:hover::before,
+.maint-icon:hover::before {
+    display: none !important;
+}
+
+/* === AP tooltip = maint tooltip (black bubble + glow) === */
+/* === FINAL OVERRIDES: show filter-icon only when filter active === */
+body:not(.show-filter-icons) .filter-icon {
+    display: none !important;
+}
+
+body.show-filter-icons .filter-icon {
+    display: grid !important;
+}
+
+
+
+
+body.show-filter-icons .ap-badge {
+    display: grid;
+}
+
+/* Prevent room-type color flash before DB state is hydrated */
+.room-hydrating .room,
+.room-hydrating .room-b,
+.room-hydrating .half,
+.room-hydrating .floor > div,
+.room-hydrating .floor19 > div {
+    background-color: #d1d5db !important;
+}
+
+/* === AP tooltip: white pill (match image 2) === */
+
+/* === SINGLE SOURCE: AP tooltip white pill === */
+.ap-badge::after {
+    content: attr(data-info) !important;
+    position: absolute !important;
+    bottom: 125% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 10px 18px !important;
+    border-radius: 9999px !important;
+    border: 1px solid #e5e7eb !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    max-width: 240px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08) !important;
+    z-index: 1000 !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.15s ease;
+}
+
+.ap-badge::before {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 110% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    border-width: 5px !important;
+    border-style: solid !important;
+    border-color: rgba(31, 41, 55, 0.95) transparent transparent transparent !important;
+    opacity: 0 !important;
+    transition: opacity 0.15s ease;
+}
+
+.ap-badge.is-open::after,
+.ap-badge.is-open::before {
+    opacity: 1 !important;
+}
+/* ================= DYNAMIC SUMMARY CARDS ================= */
+.dashboard-summary-row {
+    display: grid;
+    /* auto-fill จะช่วยให้การ์ดปัดบรรทัดใหม่เองถ้าล้นจอ */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.sum-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.sum-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.sum-card-body {
+    padding: 24px 16px;
+    flex: 1;
+}
+
+.sum-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+
+/* ================= GLOBAL RESPONSIVE OVERRIDE (WHOLE PAGE) ================= */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+}
+
+.page-navbar {
+    width: 100%;
+    max-width: 100%;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.page-navbar .nav-left {
+    flex: 1 1 320px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.page-navbar .nav-title h1 {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    line-height: 1.2;
+}
+
+.page-navbar .nav-title span {
+    font-size: clamp(0.7rem, 1.6vw, 0.8125rem);
+}
+
+.page-navbar > .flex.items-center.gap-2 {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.date-strip-wrapper {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* Desktop/tablet: keep side panels on left/right, center plan */
+.plan-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-top: 16px !important;
+    padding-bottom: 24px !important;
+    padding-left: clamp(220px, 22vw, 320px) !important;
+    padding-right: clamp(220px, 22vw, 320px) !important;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center !important;
+    align-items: flex-start;
+    overflow: visible !important;
+}
+
+.legend-block {
+    position: fixed !important;
+    top: 110px !important;
+    right: 20px !important;
+    left: auto !important;
+    width: clamp(220px, 20vw, 280px) !important;
+    z-index: 4000 !important;
+}
+
+.legend-block.left-info-panel {
+    position: fixed !important;
+    top: 110px !important;
+    left: 20px !important;
+    right: auto !important;
+    width: clamp(220px, 20vw, 280px) !important;
+    z-index: 4000 !important;
+}
+
+.building {
+    transform-origin: top center;
+    will-change: transform;
+}
+
+.dashboard-modal__panel {
+    width: min(1200px, 96vw) !important;
+    max-width: 96vw !important;
+}
+
+.dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+}
+
+.modal-box,
+.room-editor,
+.room-editor-pro {
+    width: min(92vw, 460px) !important;
+    max-width: 92vw !important;
+}
+
+.building-b-wrapper {
+    width: min(100%, 900px) !important;
+    max-width: 100% !important;
+    margin: 24px auto !important;
+    padding: 0 12px !important;
+    box-sizing: border-box;
+}
+
+.floor-row {
+    width: 100%;
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
+}
+
+.room-b,
+.room-empty {
+    min-width: 0;
+}
+
+.room-b {
+    height: clamp(42px, 6.2vw, 55px);
+}
+
+.r-num {
+    font-size: clamp(10px, 1.8vw, 14px);
+}
+
+.r-guest {
+    font-size: clamp(8px, 1.5vw, 11px);
+}
+
+.legend-b-container {
+    width: min(100%, 900px) !important;
+    max-width: 100% !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.legend-box-b {
+    flex: 1 1 180px;
+    min-width: 180px;
+}
+
+/* Mobile: stack all panels and controls */
+@media (max-width: 1024px) {
+    .plan-wrapper {
+        padding: 16px 12px 24px !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        overflow-x: hidden !important;
+    }
+
+    .legend-block,
+    .legend-block.left-info-panel {
+        position: static !important;
+        inset: auto !important;
+        width: min(100%, 560px) !important;
+        margin: 0 auto !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-navbar {
+        padding: 10px 12px !important;
+    }
+
+    .page-navbar > .flex.items-center.gap-2 {
+        justify-content: flex-start;
+    }
+
+    .back-link {
+        font-size: 12px;
+    }
+
+    .room-b {
+        height: clamp(38px, 9vw, 52px);
+    }
+
+    .legend-box-b {
+        min-width: 150px;
+    }
+}
+
+/* Building A side panels: scale Room Type + Service Status with viewport */
+.legend-block h4 {
+    font-size: clamp(0.78rem, 0.9vw, 0.95rem);
+    margin-bottom: clamp(8px, 1vw, 12px);
+}
+
+#room-type-legend {
+    display: grid;
+    gap: clamp(4px, 0.6vw, 8px);
+}
+
+.legend-row {
+    font-size: clamp(0.72rem, 0.78vw, 0.9rem);
+    margin-bottom: 0;
+    line-height: 1.35;
+    align-items: center;
+}
+
+.legend-box {
+    width: clamp(14px, 1.15vw, 20px);
+    height: clamp(14px, 1.05vw, 18px);
+    margin-right: clamp(6px, 0.75vw, 10px);
+    flex: 0 0 auto;
+}
+
+.filter-card-mini {
+    padding: clamp(8px, 0.9vw, 14px) !important;
+    border-radius: clamp(10px, 1vw, 16px) !important;
+    margin-bottom: clamp(8px, 0.9vw, 12px) !important;
+}
+
+.filter-card-mini .service-icon {
+    font-size: clamp(1rem, 1.6vw, 1.85rem);
+    line-height: 1;
+}
+
+.filter-card-mini .service-name {
+    font-size: clamp(0.62rem, 0.75vw, 0.86rem);
+    line-height: 1.25;
+}
+
+.filter-card-mini .service-count {
+    font-size: clamp(0.78rem, 0.95vw, 1.1rem);
+    min-width: clamp(30px, 2.4vw, 42px) !important;
+    padding-left: clamp(8px, 0.8vw, 12px) !important;
+    padding-right: clamp(8px, 0.8vw, 12px) !important;
+}
+
+.service-count-main {
+    font-size: clamp(0.76rem, 0.9vw, 1rem);
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.service-count-sub {
+    margin-top: 2px;
+    font-size: clamp(0.44rem, 0.55vw, 0.56rem);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    opacity: 0.95;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .legend-block {
+        width: min(100%, 600px) !important;
+    }
+
+    .filter-card-mini .service-name {
+        font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+    }
+}
+
+.sum-value {
+    font-size: 48px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.sum-footer {
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+/* Building A: keep side panels off the plan area (desktop) */
+@media (min-width: 1025px) {
+    body .plan-wrapper {
+        padding-left: 280px !important;
+        padding-right: 280px !important;
+    }
+
+    body .legend-block {
+        position: fixed !important;
+        top: 96px !important;
+        width: 240px !important;
+        max-height: calc(100vh - 120px) !important;
+        overflow-y: auto !important;
+        z-index: 3500 !important;
+    }
+
+    body .legend-block.left-info-panel {
+        left: 16px !important;
+        right: auto !important;
+    }
+
+    body .legend-block.main-legend {
+        right: 16px !important;
+        left: auto !important;
+    }
+}
+
+/* Service Status panel style (match visual mock) */
+.legend-block.left-info-panel {
+    background: #f5f5f7 !important;
+    border: 1px solid #e7e7ee !important;
+    border-radius: 20px !important;
+    padding: 14px !important;
+    box-shadow: 0 12px 28px rgba(20, 22, 40, 0.08) !important;
+    overflow: hidden !important;
+}
+
+.legend-block.left-info-panel > .flex.items-center.justify-between.mb-3 {
+    margin-bottom: 8px !important;
+}
+
+.legend-block.left-info-panel > .flex.items-center.justify-between.mb-3 h4 {
+    letter-spacing: 0.24em !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    color: #1f2a4b !important;
+}
+
+.service-status-v2 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.service-v2-title {
+    font-size: 1.88rem;
+    font-weight: 800;
+    color: #1a2551;
+    line-height: 1.08;
+}
+
+.service-v2-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.service-v2-kpi {
+    border: 1px solid #e7e8ef;
+    border-radius: 14px;
+    background: #f7f8fb;
+    min-height: 70px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 2px;
+}
+
+.service-v2-kpi-num {
+    font-size: 1.82rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.service-v2-kpi-lbl {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+.service-v2-kpi--pending { border-color: #f1d5d2; }
+.service-v2-kpi--pending .service-v2-kpi-num,
+.service-v2-kpi--pending .service-v2-kpi-lbl { color: #ec5c50; }
+.service-v2-kpi--resolved { border-color: #c7e7dc; background: #e5f2ee; }
+.service-v2-kpi--resolved .service-v2-kpi-num,
+.service-v2-kpi--resolved .service-v2-kpi-lbl { color: #2ea56e; }
+.service-v2-kpi--total { border-color: #dfd0f6; }
+.service-v2-kpi--total .service-v2-kpi-num,
+.service-v2-kpi--total .service-v2-kpi-lbl { color: #8d34e0; }
+
+.service-v2-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2px;
+}
+
+.service-v2-detail-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #27344f;
+}
+
+.service-v2-highlight-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: #5c6680;
+    font-weight: 700;
+}
+
+.service-v2-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    display: inline-block;
+}
+
+.service-v2-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.service-v2-switch i {
+    position: absolute;
+    inset: 0;
+    background: #dddfe7;
+    border-radius: 999px;
+    transition: 0.2s ease;
+}
+
+.service-v2-switch i::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+    transition: 0.2s ease;
+}
+
+.service-v2-switch input:checked + i {
+    background: #5f6ddf;
+}
+
+.service-v2-switch input:checked + i::before {
+    transform: translateX(18px);
+}
+
+.service-v2-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.service-v2-item {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 11px 12px;
+    text-align: left;
+    background: #eff1f6;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.service-v2-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(30, 41, 59, 0.08);
+}
+
+.service-v2-item.is-active {
+    box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.9);
+}
+
+.service-v2-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.service-v2-item-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.service-v2-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+}
+
+.service-v2-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1f2a4b;
+    white-space: nowrap;
+}
+
+.service-v2-pending {
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.service-v2-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #dde0e8;
+    margin-top: 7px;
+    overflow: hidden;
+}
+
+.service-v2-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+}
+
+.service-v2-item-meta {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.service-v2-item.tone-blue .service-v2-icon-box { background: #d8e4fb; color: #4e78d7; }
+.service-v2-item.tone-blue .service-v2-pending,
+.service-v2-item.tone-blue .service-v2-item-meta span:last-child { color: #4e78d7; }
+.service-v2-item.tone-blue .service-v2-progress-fill { background: #4e78d7; }
+
+.service-v2-item.tone-amber .service-v2-icon-box { background: #f1e5cb; color: #e6a71f; }
+.service-v2-item.tone-amber .service-v2-pending,
+.service-v2-item.tone-amber .service-v2-item-meta span:last-child { color: #e6a71f; }
+.service-v2-item.tone-amber .service-v2-progress-fill { background: #e6a71f; }
+
+.service-v2-item.tone-violet .service-v2-icon-box { background: #ece0f4; color: #8a2ecb; }
+.service-v2-item.tone-violet .service-v2-pending,
+.service-v2-item.tone-violet .service-v2-item-meta span:last-child { color: #8a2ecb; }
+.service-v2-item.tone-violet .service-v2-progress-fill { background: #8a2ecb; }
+
+.service-v2-item.tone-slate .service-v2-icon-box { background: #e2e8f0; color: #64748b; }
+.service-v2-item.tone-slate .service-v2-pending,
+.service-v2-item.tone-slate .service-v2-item-meta span:last-child { color: #64748b; }
+.service-v2-item.tone-slate .service-v2-progress-fill { background: #64748b; }
+
+@media (max-width: 640px) {
+    .legend-block.left-info-panel {
+        border-radius: 18px !important;
+        padding: 12px !important;
+    }
+
+    .service-v2-title {
+        font-size: 1.74rem;
+    }
+
+    .service-v2-kpi {
+        min-height: 66px;
+    }
+
+    .service-v2-kpi-num {
+        font-size: 1.72rem;
+    }
+
+    .service-v2-name {
+        font-size: 0.98rem;
+    }
+
+    .service-v2-pending {
+        font-size: 0.78rem;
+    }
+
+    .service-v2-item-meta {
+        font-size: 0.68rem;
+    }
+}
+
+/* Hard reset: keep header flush to top edge */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body > .page-navbar:first-of-type {
+    margin-top: 0 !important;
+    top: 0 !important;
+}
+
+/* ===============================
+   Mobile Final Overrides
+   =============================== */
+@media (min-width: 769px) {
+    #topNavToggle {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-navbar > div {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "toggle brand admin"
+            "menu menu menu";
+        padding: 8px 10px !important;
+        gap: 8px !important;
+        align-items: center !important;
+    }
+
+    .page-navbar > div > .flex.items-center.gap-4 {
+        grid-area: brand;
+        width: 100%;
+        min-width: 0;
+        gap: 0 !important;
+        justify-content: flex-start !important;
+    }
+
+    .page-navbar > div > .flex.items-center.gap-4 > a[href="index.html"],
+    .page-navbar > div > .flex.items-center.gap-4 > .h-6.w-px.bg-slate-300 {
+        display: none !important;
+    }
+
+    .page-navbar > div > .flex.items-center.gap-4 > .flex.items-center.gap-3 {
+        width: 100%;
+        justify-content: flex-start !important;
+    }
+
+    .page-navbar > div > .flex.items-center.gap-4 > .flex.items-center.gap-3 > div:first-child {
+        display: none !important;
+    }
+
+    #topNavToggle {
+        grid-area: toggle;
+        margin-left: 0;
+        flex: 0 0 auto;
+        justify-self: start;
+        align-self: center;
+    }
+
+    #topNavMenu {
+        grid-area: menu;
+        display: none !important;
+        width: 100%;
+        order: 3;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+
+    #topNavMenu.is-open {
+        display: flex !important;
+    }
+
+    #topNavMenu > * {
+        width: 100%;
+        justify-content: flex-start !important;
+    }
+
+    #topNavMenu .h-6.w-px.bg-slate-300.mx-1 {
+        display: none;
+    }
+
+    #adminBtn {
+        grid-area: admin;
+        width: auto !important;
+        min-width: 126px !important;
+        height: 38px !important;
+        padding: 0 14px !important;
+        border-radius: 9999px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        justify-self: end;
+        margin: 0 !important;
+        font-size: 11px !important;
+        font-weight: 900 !important;
+        letter-spacing: 0.02em;
+    }
+
+    #adminBtn #btnIcon {
+        display: none !important;
+    }
+
+    #adminBtn #btnText {
+        display: inline !important;
+    }
+
+    #quick-status-bar {
+        top: 0 !important;
+    }
+
+    .plan-wrapper {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        margin-left: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        justify-content: center !important;
+    }
+
+    .building-plan,
+    .building,
+    .building-b-container {
+        min-width: max-content;
+    }
+
+    .legend-block,
+    .legend-block.left-info-panel,
+    .legend-block.main-legend {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 0 10px 0 !important;
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        max-height: none !important;
+    }
+
+    .modal-overlay {
+        padding: 8px !important;
+    }
+
+    .modal-box,
+    .modal-content-box {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #roomEditModal > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: calc(100vh - 16px) !important;
+        overflow-y: auto !important;
+    }
+
+    #admin-modal-canva > .relative {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: calc(100vh - 16px) !important;
+    }
+
+    #dashboardModal .dashboard-modal__panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        border-radius: 0 !important;
+    }
+
+    #dashboardModal #dashboardPrint {
+        display: none !important;
+    }
+
+    #dashboardModal .dashboard-modal__header {
+        position: relative;
+        padding-right: 88px !important;
+    }
+
+    #dashboardModal .dashboard-modal__actions {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0;
+    }
+
+    #dashboardModal #dashboardClose {
+        border-radius: 999px;
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+        color: #374151;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+}
+
+@media (max-width: 480px) {
+    body[data-building-id="B"] .room {
+        width: 72px;
+        height: 54px;
+    }
+
+    body[data-building-id="B"] .room .room-num {
+        font-size: 0.72rem;
+    }
+
+    body[data-building-id="B"] .room .guest-name,
+    body[data-building-id="B"] .room .r-guest {
+        font-size: 0.56rem;
+        line-height: 1.05;
+        max-width: 96%;
+    }
+
+    .service-v2-kpi-num {
+        font-size: 1.4rem;
+    }
+
+    .service-v2-name {
+        font-size: 0.84rem;
+    }
+}
+
+#mobileServiceDrawerToggle,
+#mobileRoomTypeDrawerToggle,
+#mobileServiceDrawerBackdrop {
+    display: none;
+}
+
+#roomInfoModal #room-info-add-fab {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    #mobileServiceDrawerToggle {
+        position: fixed;
+        left: 10px;
+        top: 84px;
+        z-index: 4650;
+        border: none;
+        border-radius: 999px;
+        background: #111827;
+        color: #ffffff;
+        padding: 9px 14px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.28);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #mobileRoomTypeDrawerToggle {
+        position: fixed;
+        right: 10px;
+        top: 84px;
+        z-index: 4650;
+        border: 1px solid #d1d5db;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #111827;
+        padding: 9px 14px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #mobileServiceDrawerBackdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.36);
+        z-index: 4550;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+    }
+
+    body.mobile-service-drawer-open #mobileServiceDrawerBackdrop,
+    body.mobile-roomtype-drawer-open #mobileServiceDrawerBackdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #mobileServiceDrawerToggle,
+    #mobileRoomTypeDrawerToggle {
+        top: 102px;
+    }
+
+    .plan-wrapper {
+        padding-top: 76px !important;
+    }
+
+    body.mobile-top-nav-open #mobileServiceDrawerToggle,
+    body.mobile-top-nav-open #mobileRoomTypeDrawerToggle {
+        display: none !important;
+    }
+
+    body.quick-update-mode-active #mobileServiceDrawerToggle,
+    body.quick-update-mode-active #mobileRoomTypeDrawerToggle {
+        display: none !important;
+    }
+
+    #admin-modal-canva .settings-tabs-sidebar {
+        width: 64px !important;
+    }
+
+    #admin-modal-canva .settings-tab-btn {
+        justify-content: center !important;
+        gap: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    #admin-modal-canva .settings-tab-label {
+        display: none !important;
+    }
+
+    #admin-modal-canva .settings-tabs-content {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    #roomInfoModal .room-info-add-top {
+        display: none !important;
+    }
+
+    #roomInfoModal .room-info-hero {
+        position: relative;
+        padding: 14px 14px !important;
+        padding-right: 66px !important;
+        border-radius: 16px !important;
+    }
+
+    #roomInfoModal .room-info-header-actions {
+        width: auto !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+    }
+
+    #roomInfoModal .room-info-close-top {
+        margin: 0 !important;
+        padding: 10px !important;
+        border-radius: 12px !important;
+    }
+
+    #roomInfoModal #room-info-add-fab {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+}
